@@ -1,0 +1,33 @@
+{
+  "name": "Rozrakhunok S55 demo",
+  "description": "Educational Laravel portal for example applications",
+  "buildpacks": [
+    {
+      "url": "heroku/php"
+    }
+  ],
+  "env": {
+    "APP_KEY": {
+      "description": "Unique key from php artisan key:generate --show",
+      "required": true
+    },
+    "APP_URL": {
+      "description": "HTTPS URL of this demo",
+      "required": true
+    },
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "SESSION_SECURE_COOKIE": "true",
+    "SESSION_ENCRYPT": "true",
+    "SESSION_DRIVER": "database",
+    "CACHE_STORE": "database",
+    "QUEUE_CONNECTION": "sync",
+    "DB_CONNECTION": "pgsql",
+    "DATABASE_URL": {
+      "description": "Connection URL for a new empty PostgreSQL database",
+      "required": true
+    },
+    "LOG_CHANNEL": "stderr",
+    "APP_LOCALE": "uk"
+  }
+}

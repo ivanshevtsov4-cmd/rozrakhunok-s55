@@ -1,0 +1,9 @@
+<section class="panel">%%heading%%
+<div class="between planFilters">
+<div class="chips">%%tabs%%</div>%%day%%%%night%%</div>
+<div class="sp">%%summary%%</div>
+<p class="muted sp">Від 12.12.2026 · Щодня з 08:00 до 18:00 діє денна схема, уночі й усю неділю — нічна. Варіант зберігається на вибраний період.</p></section>
+<div class="places sp">%%places%%</div>
+<div class="cols sp">
+<section class="panel">%%check%%%%totals%%
+<p class="muted sp">Л/р враховано окремо в межах розподілу. Наряд залишається у складі груп. Числа після дробу в документі наведено для довідки. Фактичне прибуття потрібно перевірити.</p></section>%%report%%</div>

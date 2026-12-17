@@ -1,0 +1,7 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Розрахунок+ | Перевірка</title>
+<style>body{font:18px/1.5 system-ui;background:#f3f7fc;color:#102342;margin:7vh auto;padding:5%;max-width:720px}h1{line-height:1.1}a{color:#174fc1}section{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #ced9eb}strong{color:#087369}.off{color:#a12a19}small{display:block;margin:2rem 0}</style>
+<main>РОЗРАХУНОК+ / С-55<h1>Перевірка перед захистом</h1>
+<p>Готові сторінки — {{ rows|selectattr('ok')|list|length }} з {{ rows|length }}.</p>
+{% for item in rows %}<section><a href="http://rozrakhunok-plus.test{{ item.path }}">{{item.title}}</a><strong class="{{ '' if item.ok else 'off' }}">{{'Працює' if item.ok else 'Перевірте Herd'}}</strong></section>{% endfor %}
+<small>Перевіряються відповіді сторінок без входу в облікові записи. Якщо сторінка недоступна, запустіть start-herd.cmd та повторіть перевірку.</small><a href="/">Перевірити ще раз</a></main></html>

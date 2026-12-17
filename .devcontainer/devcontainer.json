@@ -1,0 +1,25 @@
+{
+  "name": "S55 Laravel Demo",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [
+    8855
+  ],
+  "portsAttributes": {
+    "8855": {
+      "label": "Laravel S55",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "composer install --prefer-dist --no-interaction && if [ ! -f .env ]; then php prepare.php; fi",
+  "postStartCommand": "bash scripts/start-codespace.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "laravel.vscode-laravel",
+        "onecentlin.laravel-blade"
+      ]
+    }
+  }
+}
