@@ -1,0 +1,99 @@
+{
+  "folders": [
+    { "name": "Розрахунок+ · Laravel", "path": "." }
+  ],
+  "settings": {
+    "files.associations": { "*.blade.php": "blade" },
+    "files.exclude": {
+      "**/.env": true,
+      "**/*.local": true,
+      "**/*.sqlite*": true,
+      "**/.venv": true,
+      "**/node_modules": true,
+      "**/vendor": true,
+      "**/bootstrap/cache": true,
+      "**/storage": true,
+      "**/public/build": true
+    },
+    "search.exclude": {
+      "**/*.log": true,
+      "**/auth.json": true,
+      "**/public/ocr": true
+    },
+    "editor.wordWrap": "on"
+  },
+  "extensions": {
+    "recommendations": [
+      "laravel.vscode-laravel",
+      "onecentlin.laravel-blade",
+      "ms-python.python"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "С5 · Запустити демо",
+        "type": "shell",
+        "command": "php",
+        "args": [
+          "-S", "127.0.0.1:8857",
+          "../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}/public",
+          "env": { "APP_URL": "http://127.0.0.1:8857" }
+        },
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "С5 · Маршрути Laravel",
+        "type": "shell",
+        "command": "php",
+        "args": ["artisan", "route:list", "--except-vendor"],
+        "problemMatcher": []
+      },
+      {
+        "label": "С5 · Тести Laravel",
+        "type": "shell",
+        "command": "php",
+        "args": ["vendor/bin/phpunit"],
+        "options": {
+          "env": {
+            "APP_ENV": "testing",
+            "DB_CONNECTION": "sqlite",
+            "DB_DATABASE": ":memory:",
+            "DB_URL": ""
+          }
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "С5 · Права командира",
+        "type": "process",
+        "command": "node",
+        "args": ["tests/commander.cjs"],
+        "problemMatcher": []
+      },
+      {
+        "label": "С5 · Швидкі позначки",
+        "type": "process",
+        "command": "node",
+        "args": ["tests/quick.cjs"],
+        "problemMatcher": []
+      },
+      {
+        "label": "С5 · Усі тести",
+        "dependsOrder": "sequence",
+        "dependsOn": [
+          "С5 · Тести Laravel",
+          "С5 · Права командира",
+          "С5 · Швидкі позначки"
+        ],
+        "group": { "kind": "test", "isDefault": true },
+        "problemMatcher": []
+      }
+    ]
+  }
+}
